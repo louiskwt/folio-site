@@ -1,0 +1,86 @@
+---
+import { copy, type Locale } from '../i18n/copy';
+
+type Props = {
+	locale: Locale;
+};
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const homeHref = locale === 'zh-Hant' ? '/zh-hant/' : '/';
+const switchLocale = locale === 'zh-Hant' ? 'en' : 'zh-Hant';
+---
+
+<div class="page">
+	<header class="topbar">
+		<div class="shell topbar-inner">
+			<a class="brand" href={homeHref}>Folio</a>
+			<nav class="topnav" aria-label={t.navLabel}>
+				<a href={homeHref} aria-current="page">{t.homeLabel}</a>
+				<a href="#why">{t.navHow}</a>
+				<a
+					href={t.langSwitchHref}
+					data-locale-switch={switchLocale}
+					hreflang={switchLocale}
+				>
+					{t.langSwitchLabel}
+				</a>
+				<span class="topnav-status" aria-disabled="true">{t.navCta}</span>
+				<button
+					type="button"
+					class="theme-toggle"
+					data-theme-toggle
+					aria-label={t.themeToggleLabel}
+					title={t.themeToggleLabel}
+				>
+					<span class="theme-toggle-icon" aria-hidden="true"></span>
+				</button>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero shell" aria-labelledby="brand">
+			<div class="hero-brand">
+				<h1 id="brand" class="wordmark">Folio</h1>
+				<p class="lead">{t.heroLead}</p>
+			</div>
+		</section>
+
+		<section class="status shell" aria-labelledby="status-title">
+			<h2 id="status-title" class="visually-hidden">{t.statusHiddenTitle}</h2>
+			<p class="status-line">
+				<span class="status-label">{t.statusLabel}</span>
+				<span class="status-sep" aria-hidden="true">—</span>
+				{t.statusLine}
+			</p>
+			<a class="text-link" href="#why">{t.statusLink}</a>
+		</section>
+
+		<section class="why shell" id="why" aria-labelledby="why-title">
+			<h2 id="why-title" class="section-title">{t.whyTitle}</h2>
+			<ul class="why-grid">
+				{
+					t.why.map((item) => (
+						<li class="why-cell">
+							<h3>{item.title}</h3>
+							<p>{item.body}</p>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section class="seed shell" aria-labelledby="seed-title">
+			<h2 id="seed-title" class="section-title">{t.seedTitle}</h2>
+			<p class="seed-support">{t.seedSupport}</p>
+			<p class="disclaimer">{t.seedDisclaimer}</p>
+		</section>
+	</main>
+
+	<footer class="footer shell">
+		<p class="footer-blurb">{t.footerTagline}</p>
+		<p class="footer-note">{t.footerNote}</p>
+		<p class="footer-copy">{t.footerCopy}</p>
+	</footer>
+</div>

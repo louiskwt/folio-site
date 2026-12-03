@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LandingPage from '../../components/LandingPage.astro';
+import { copy } from '../../i18n/copy';
+
+const t = copy['zh-Hant'];
+---
+
+<BaseLayout
+	locale="zh-Hant"
+	title={t.metaTitle}
+	description={t.metaDescription}
+	canonicalPath="/zh-hant/"
+>
+	<LandingPage locale="zh-Hant" />
+</BaseLayout>
