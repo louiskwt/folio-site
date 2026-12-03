@@ -1,0 +1,103 @@
+---
+import { copy, type Locale } from '../i18n/copy';
+
+type Props = {
+	locale: Locale;
+};
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const switchLocale = locale === 'zh-Hant' ? 'en' : 'zh-Hant';
+---
+
+<div class="site">
+	<header class="site-header shell">
+		<a class="brand" href={locale === 'zh-Hant' ? '/zh-hant/' : '/'}>Folio</a>
+		<nav class="nav" aria-label={locale === 'zh-Hant' ? '主導覽' : 'Primary'}>
+			<a class="nav-how" href="#how">{t.navHow}</a>
+			<a
+				class="lang-switch"
+				href={t.langSwitchHref}
+				data-locale-switch={switchLocale}
+				hreflang={switchLocale}
+			>
+				{t.langSwitchLabel}
+			</a>
+			<span class="nav-cta" aria-disabled="true">{t.navCta}</span>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero" aria-labelledby="hero-brand">
+			<div class="hero-plane" aria-hidden="true">
+				<div class="hero-rows">
+					<span></span><span></span><span></span><span></span><span></span><span></span>
+				</div>
+			</div>
+			<div class="hero-copy shell">
+				<p class="hero-brand" id="hero-brand">Folio</p>
+				<h1 class="hero-headline">{t.heroHeadline}</h1>
+				<p class="hero-support">{t.heroSupport}</p>
+				<div class="hero-actions">
+					<span class="btn btn-primary" aria-disabled="true">{t.heroPrimary}</span>
+					<a class="btn btn-ghost" href="#how">{t.heroSecondary}</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="section shell" id="how" aria-labelledby="piece-title">
+			<div class="section-inner">
+				<h2 id="piece-title">{t.pieceTitle}</h2>
+				<p class="lead">{t.pieceSupport}</p>
+				<p>{t.pieceDetail1}</p>
+				<p>{t.pieceDetail2}</p>
+			</div>
+		</section>
+
+		<section class="section shell" aria-labelledby="practice-title">
+			<div class="section-inner">
+				<h2 id="practice-title">{t.practiceTitle}</h2>
+				<p class="lead">{t.practiceSupport}</p>
+				<p class="modes">{t.practiceModes}</p>
+			</div>
+		</section>
+
+		<section class="section shell" aria-labelledby="private-title">
+			<div class="section-inner">
+				<h2 id="private-title">{t.privateTitle}</h2>
+				<p class="lead">{t.privateSupport}</p>
+				<p>{t.privateProof}</p>
+			</div>
+		</section>
+
+		<section class="section shell" aria-labelledby="seed-title">
+			<div class="section-inner">
+				<h2 id="seed-title">{t.seedTitle}</h2>
+				<p class="lead">{t.seedSupport}</p>
+				<p class="disclaimer">{t.seedDisclaimer}</p>
+			</div>
+		</section>
+
+		<section class="section shell" aria-labelledby="export-title">
+			<div class="section-inner">
+				<h2 id="export-title">{t.exportTitle}</h2>
+				<p class="lead">{t.exportSupport}</p>
+				<p class="formats">{t.exportFormats}</p>
+			</div>
+		</section>
+
+		<section class="section shell closing" aria-labelledby="closing-title">
+			<div class="section-inner">
+				<h2 id="closing-title">{t.closingTitle}</h2>
+				<p class="lead">{t.closingSupport}</p>
+				<span class="btn btn-primary" aria-disabled="true">{t.closingCta}</span>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer shell">
+		<p class="brand-line">{t.footerTagline}</p>
+		<p>{t.footerNote}</p>
+		<p>{t.footerCopy}</p>
+	</footer>
+</div>

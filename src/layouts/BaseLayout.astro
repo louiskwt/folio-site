@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/literata/wght.css';
+import '../styles/global.css';
+import type { Locale } from '../i18n/copy';
+
+type Props = {
+	locale: Locale;
+	title: string;
+	description: string;
+	canonicalPath: string;
+	detectLocale?: boolean;
+};
+
+const { locale, title, description, canonicalPath, detectLocale = false } = Astro.props;
+const htmlLang = locale === 'zh-Hant' ? 'zh-Hant' : 'en';
+const alternateLang = locale === 'zh-Hant' ? 'en' : 'zh-Hant';
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalPath} />
+		<link rel="alternate" hreflang="en" href="/" />
+		<link rel="alternate" hreflang="zh-Hant" href="/zh-hant/" />
+		<link rel="alternate" hreflang="x-default" href="/" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content={locale === 'zh-Hant' ? 'zh_HK' : 'en'} />
+		<meta property="og:locale:alternate" content={alternateLang === 'zh-Hant' ? 'zh_HK' : 'en'} />
+		{
+			detectLocale && (
+				<script is:inline>
+					(() => {
+						try {
+							const key = 'folio-locale';
+							const saved = localStorage.getItem(key);
+							if (saved === 'en' || saved === 'zh-Hant') return;
+							const languages = [navigator.language, ...(navigator.languages || [])].filter(Boolean);
+							const preferZh = languages.some((raw) => {
+								const tag = String(raw).toLowerCase();
+								return (
+									tag.startsWith('zh-hant') ||
+									tag.startsWith('zh-hk') ||
+									tag.startsWith('zh-tw') ||
+									tag === 'zh-mo'
+								);
+							});
+							if (preferZh) {
+								localStorage.setItem(key, 'zh-Hant');
+								window.location.replace('/zh-hant/');
+							} else {
+								localStorage.setItem(key, 'en');
+							}
+						} catch {
+							/* ignore */
+						}
+					})();
+				</script>
+			)
+		}
+	</head>
+	<body>
+		<slot />
+		<script is:inline>
+			document.querySelectorAll('[data-locale-switch]').forEach((link) => {
+				link.addEventListener('click', () => {
+					try {
+						const locale = link.getAttribute('data-locale-switch');
+						if (locale) localStorage.setItem('folio-locale', locale);
+					} catch {
+						/* ignore */
+					}
+				});
+			});
+		</script>
+	</body>
+</html>
