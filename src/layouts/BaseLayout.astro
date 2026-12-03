@@ -1,6 +1,5 @@
 ---
 import '@fontsource-variable/bricolage-grotesque/wght.css';
-import '@fontsource-variable/literata/wght.css';
 import '../styles/global.css';
 import type { Locale } from '../i18n/copy';
 
@@ -25,6 +24,7 @@ const alternateLang = locale === 'zh-Hant' ? 'en' : 'zh-Hant';
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="color-scheme" content="light dark" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalPath} />
@@ -36,6 +36,23 @@ const alternateLang = locale === 'zh-Hant' ? 'en' : 'zh-Hant';
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content={locale === 'zh-Hant' ? 'zh_HK' : 'en'} />
 		<meta property="og:locale:alternate" content={alternateLang === 'zh-Hant' ? 'zh_HK' : 'en'} />
+		<script is:inline>
+			(() => {
+				try {
+					const key = 'folio-theme';
+					const saved = localStorage.getItem(key);
+					const theme =
+						saved === 'light' || saved === 'dark'
+							? saved
+							: window.matchMedia('(prefers-color-scheme: dark)').matches
+								? 'dark'
+								: 'light';
+					document.documentElement.dataset.theme = theme;
+				} catch {
+					/* ignore */
+				}
+			})();
+		</script>
 		{
 			detectLocale && (
 				<script is:inline>
@@ -76,6 +93,19 @@ const alternateLang = locale === 'zh-Hant' ? 'en' : 'zh-Hant';
 					try {
 						const locale = link.getAttribute('data-locale-switch');
 						if (locale) localStorage.setItem('folio-locale', locale);
+					} catch {
+						/* ignore */
+					}
+				});
+			});
+
+			document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+				button.addEventListener('click', () => {
+					try {
+						const root = document.documentElement;
+						const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+						root.dataset.theme = next;
+						localStorage.setItem('folio-theme', next);
 					} catch {
 						/* ignore */
 					}

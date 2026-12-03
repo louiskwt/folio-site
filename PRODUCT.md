@@ -39,7 +39,7 @@ Marketing site for the Folio app. Explains product; download/demo come later. Fi
 
 - Name: **Folio** (untranslated in both locales).
 - App vocabulary to keep consistent: piece, recipe, remix, seed, recall, spelling, review misses.
-- Visual cue from the app (not a full design system yet): paper ground and forest-green accent.
+- Marketing site visual direction: Telegram-like page structure; X-like light/dark dual mode; cool paper / pure black grounds with slate accent (not app forest green, not purple).
 
 ## Evidence on Hand
 
