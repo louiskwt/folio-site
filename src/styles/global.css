@@ -5,10 +5,10 @@
 	--folio-fg: #0f0f0f;
 	--folio-muted: #536471;
 	--folio-line: #e7e7e5;
-	--folio-accent: #334155;
-	--folio-accent-hover: #0f172a;
+	--folio-accent: #4f5d95;
+	--folio-accent-hover: #3d4a78;
 	--folio-surface: #ffffff;
-	--folio-focus: #334155;
+	--folio-focus: #4f5d95;
 
 	--font-sans: 'Bricolage Grotesque Variable', 'Noto Sans TC', 'PingFang HK', 'Hiragino Sans CNS',
 		'Microsoft JhengHei', system-ui, sans-serif;
@@ -30,10 +30,10 @@ html[data-theme='dark'] {
 	--folio-fg: #e7e9ea;
 	--folio-muted: #8b98a5;
 	--folio-line: #2f3336;
-	--folio-accent: #cbd5e1;
-	--folio-accent-hover: #f8fafc;
+	--folio-accent: #c4c8ff;
+	--folio-accent-hover: #e4e6ff;
 	--folio-surface: #16181c;
-	--folio-focus: #cbd5e1;
+	--folio-focus: #c4c8ff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -42,10 +42,10 @@ html[data-theme='dark'] {
 		--folio-fg: #e7e9ea;
 		--folio-muted: #8b98a5;
 		--folio-line: #2f3336;
-		--folio-accent: #cbd5e1;
-		--folio-accent-hover: #f8fafc;
+		--folio-accent: #c4c8ff;
+		--folio-accent-hover: #e4e6ff;
 		--folio-surface: #16181c;
-		--folio-focus: #cbd5e1;
+		--folio-focus: #c4c8ff;
 	}
 }
 
@@ -126,10 +126,45 @@ a {
 }
 
 .brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
 	font-size: 1.15rem;
 	font-weight: 700;
 	letter-spacing: -0.03em;
 	text-decoration: none;
+}
+
+.brand-mark {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+
+.brand-mark,
+.hero-mark {
+	display: block;
+}
+
+.mark-dark {
+	display: none;
+}
+
+html[data-theme='dark'] .mark-light {
+	display: none;
+}
+
+html[data-theme='dark'] .mark-dark {
+	display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme='light']) .mark-light {
+		display: none;
+	}
+
+	html:not([data-theme='light']) .mark-dark {
+		display: block;
+	}
 }
 
 .topnav {
@@ -204,6 +239,16 @@ html[data-theme='dark'] .theme-toggle-icon {
 .hero-brand {
 	max-width: 28rem;
 	margin-inline: auto;
+}
+
+.hero-mark {
+	width: clamp(4.75rem, 14vw, 7rem);
+	height: auto;
+	margin: 0 auto var(--space-3);
+}
+
+.why {
+	scroll-margin-top: 4.5rem;
 }
 
 .wordmark {
@@ -386,6 +431,16 @@ html[data-theme='dark'] .theme-toggle-icon {
 @media (max-width: 640px) {
 	.shell {
 		width: min(var(--shell), calc(100% - 1.5rem));
+	}
+
+	.topbar-inner {
+		gap: 0.65rem;
+	}
+
+	.topnav {
+		flex-wrap: nowrap;
+		gap: 0.15rem 0.55rem;
+		font-size: 0.82rem;
 	}
 
 	.topnav a:first-child {

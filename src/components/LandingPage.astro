@@ -14,7 +14,11 @@ const switchLocale = locale === 'zh-Hant' ? 'en' : 'zh-Hant';
 <div class="page">
 	<header class="topbar">
 		<div class="shell topbar-inner">
-			<a class="brand" href={homeHref}>Folio</a>
+			<a class="brand" href={homeHref}>
+				<img class="brand-mark mark-light" src="/folio-mark-light.png" width="28" height="28" alt="" />
+				<img class="brand-mark mark-dark" src="/folio-mark.png" width="28" height="28" alt="" />
+				Folio
+			</a>
 			<nav class="topnav" aria-label={t.navLabel}>
 				<a href={homeHref} aria-current="page">{t.homeLabel}</a>
 				<a href="#why">{t.navHow}</a>
@@ -42,6 +46,8 @@ const switchLocale = locale === 'zh-Hant' ? 'en' : 'zh-Hant';
 	<main>
 		<section class="hero shell" aria-labelledby="brand">
 			<div class="hero-brand">
+				<img class="hero-mark mark-light" src="/folio-mark-light.png" width="112" height="112" alt="" />
+				<img class="hero-mark mark-dark" src="/folio-mark.png" width="112" height="112" alt="" />
 				<h1 id="brand" class="wordmark">Folio</h1>
 				<p class="lead">{t.heroLead}</p>
 			</div>
