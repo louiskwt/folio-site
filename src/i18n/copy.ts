@@ -34,9 +34,9 @@ export type Copy = {
 
 export const copy: Record<Locale, Copy> = {
 	en: {
-		metaTitle: 'Folio — private study copies on your phone',
+		metaTitle: 'Folio — private study decks on your phone',
 		metaDescription:
-			'Build private pieces, practise offline, and export to Anki or Quizlet. Studying never needs the network.',
+			'Build private decks, practise offline, and export to Anki or Quizlet. Studying never needs the network.',
 		homeLabel: 'Home',
 		langSwitchLabel: '中文',
 		langSwitchHref: '/zh-hant/',
@@ -44,16 +44,16 @@ export const copy: Record<Locale, Copy> = {
 		navCta: 'Coming soon',
 		themeToggleLabel: 'Toggle light and dark',
 		navLabel: 'Primary',
-		heroLead: 'Your private study copy, on this phone.',
+		heroLead: 'Your private study decks, on this phone.',
 		statusHiddenTitle: 'Get Folio',
 		statusLabel: 'Coming soon',
-		statusLine: 'private pieces, offline practice, portable files.',
-		statusLink: 'See how a piece works',
+		statusLine: 'private decks, offline practice, portable files.',
+		statusLink: 'See how a deck works',
 		whyTitle: 'Why Folio?',
 		why: [
 			{
 				title: 'Private',
-				body: 'Pieces stay on this phone. Studying does not use the network.',
+				body: 'Decks stay on this phone. Studying does not use the network.',
 			},
 			{
 				title: 'Offline',
@@ -61,15 +61,15 @@ export const copy: Record<Locale, Copy> = {
 			},
 			{
 				title: 'Yours',
-				body: 'Name the fields, fill the rows, set the recipe.',
+				body: 'Name the fields, fill the cards, set the recipe.',
 			},
 			{
 				title: 'Remix',
-				body: 'Start blank, or remix a seed onto this phone. Edits stay on your copy.',
+				body: 'Start blank, or remix a seed onto this phone. Edits stay on your deck.',
 			},
 			{
 				title: 'Review',
-				body: 'Drill misses — only rows whose latest attempt was wrong.',
+				body: 'Drill misses — only cards whose latest attempt was wrong.',
 			},
 			{
 				title: 'Portable',
@@ -80,14 +80,14 @@ export const copy: Record<Locale, Copy> = {
 		seedSupport:
 			'Remix a seed of formal and argument writing headwords — sense, pattern, and blanked example — then reshape it for your own prep.',
 		seedDisclaimer: 'Original study material. Not an official or endorsed exam pack.',
-		footerTagline: 'Private study copies for writing lexis.',
+		footerTagline: 'Private study decks for writing lexis.',
 		footerNote: 'Original study material. Not affiliated with any exam board.',
 		footerCopy: '© Folio',
 	},
 	'zh-Hant': {
-		metaTitle: 'Folio — 手機上的私人溫習本',
+		metaTitle: 'Folio — 手機上的私人溫習 deck',
 		metaDescription:
-			'建立私人 piece、離線練習，並匯出至 Anki 或 Quizlet。溫習過程不需網絡。',
+			'建立私人 deck、離線練習，並匯出至 Anki 或 Quizlet。溫習過程不需網絡。',
 		homeLabel: '首頁',
 		langSwitchLabel: 'English',
 		langSwitchHref: '/',
@@ -95,16 +95,16 @@ export const copy: Record<Locale, Copy> = {
 		navCta: '即將推出',
 		themeToggleLabel: '切換淺色與深色',
 		navLabel: '導覽',
-		heroLead: '你的私人溫習本，就在這部手機上。',
+		heroLead: '你的私人 deck，就在這部手機上。',
 		statusHiddenTitle: '取得 Folio',
 		statusLabel: '即將推出',
-		statusLine: '私人 piece、離線練習、可帶走的檔案。',
-		statusLink: '看看 piece 怎樣運作',
+		statusLine: '私人 deck、離線練習、可帶走的檔案。',
+		statusLink: '看看 deck 怎樣運作',
 		whyTitle: '為何選擇 Folio？',
 		why: [
 			{
 				title: '私人',
-				body: 'Piece 留在這部手機。溫習過程不需網絡。',
+				body: 'Deck 留在這部手機。溫習過程不需網絡。',
 			},
 			{
 				title: '離線',
@@ -112,15 +112,15 @@ export const copy: Record<Locale, Copy> = {
 			},
 			{
 				title: '自訂',
-				body: '自訂欄位、填入列，再設定 recipe。',
+				body: '自訂欄位、填入 card，再設定 recipe。',
 			},
 			{
 				title: '改編',
-				body: '可從空白開始，或把 seed 改編到這部手機。改動只留在你這份副本。',
+				body: '可從空白開始，或把 seed 改編到這部手機。改動只留在你的 deck。',
 			},
 			{
 				title: '重溫',
-				body: '只練錯題——上次答錯的列。',
+				body: '只練錯題——上次答錯的 card。',
 			},
 			{
 				title: '可帶走',
@@ -131,7 +131,7 @@ export const copy: Record<Locale, Copy> = {
 		seedSupport:
 			'改編一份正式與議論寫作用詞的 seed——詞義、句式、挖空例句——再改成你自己的溫習版本。',
 		seedDisclaimer: '原創溫習材料，並非官方或認可考試教材。',
-		footerTagline: '寫作詞彙的私人溫習本。',
+		footerTagline: '寫作詞彙的私人 deck。',
 		footerNote: '原創溫習材料，與任何考試機構無關。',
 		footerCopy: '© Folio',
 	},
