@@ -226,9 +226,28 @@ html[data-theme='dark'] .mark-dark {
 	background: radial-gradient(circle at 35% 35%, var(--folio-bg) 0 28%, var(--folio-fg) 30%);
 }
 
+.theme-toggle-sun {
+	display: none;
+	width: 1.15rem;
+	height: 1.15rem;
+}
+
 html[data-theme='dark'] .theme-toggle-icon {
-	background: var(--folio-fg);
-	box-shadow: inset -0.35rem 0 0 0 var(--folio-bg);
+	display: none;
+}
+
+html[data-theme='dark'] .theme-toggle-sun {
+	display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme='light']) .theme-toggle-icon {
+		display: none;
+	}
+
+	html:not([data-theme='light']) .theme-toggle-sun {
+		display: block;
+	}
 }
 
 .hero {
